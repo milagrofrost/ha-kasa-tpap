@@ -1,0 +1,5 @@
+pytest-homeassistant-custom-component==0.13.295
+ecdsa>=0.19.0
+pytest-cov
+# aiodns 3.5 (pinned by HA 2025.11) breaks with pycares 5.x
+pycares<5

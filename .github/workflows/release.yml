@@ -1,0 +1,25 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    name: Attach zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set manifest version from tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          jq --arg v "$version" '.version = $v' custom_components/kasa_tpap/manifest.json > m.json
+          mv m.json custom_components/kasa_tpap/manifest.json
+      - name: Zip integration
+        run: cd custom_components/kasa_tpap && zip -r ../../kasa_tpap.zip . -x '__pycache__/*'
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: kasa_tpap.zip

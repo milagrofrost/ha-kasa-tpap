@@ -1,0 +1,78 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add a TPAP TP-Link device",
+        "description": "For Kasa devices whose firmware moved to the TPAP login.",
+        "data": {
+          "host": "IP address (optional)"
+        },
+        "data_description": {
+          "host": "The device's IP address on your network. Leave blank to search the network for TPAP devices."
+        }
+      },
+      "pick_device": {
+        "title": "Devices found",
+        "data": {
+          "device": "Device"
+        },
+        "data_description": {
+          "device": "TPAP devices found on the network that are not set up yet."
+        }
+      },
+      "credentials": {
+        "title": "TP-Link account for {model} ({host})",
+        "description": "A wrong password counts toward the device's lockout.",
+        "data": {
+          "username": "TP-Link account email",
+          "password": "TP-Link account password"
+        },
+        "data_description": {
+          "username": "The account the device is bound to in the Kasa or Tapo app.",
+          "password": "That account's password. It is only sent to the device, as a SPAKE2+ proof."
+        }
+      },
+      "discovery_confirm": {
+        "title": "Add {model} ({host})?",
+        "description": "This device belongs to the TP-Link account {account}, which is already set up. It will be added with the saved credentials."
+      },
+      "reauth_confirm": {
+        "title": "Re-enter TP-Link credentials",
+        "description": "The device rejected the stored credentials. Polling is paused until you update them, so the device does not lock out.",
+        "data": {
+          "username": "TP-Link account email",
+          "password": "TP-Link account password"
+        },
+        "data_description": {
+          "username": "The account the device is bound to in the Kasa or Tapo app.",
+          "password": "That account's current password."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the device. Check the IP address and the Home Assistant log.",
+      "invalid_auth": "The device rejected the email or password.",
+      "wrong_owner": "The device is bound to a different TP-Link account than this email.",
+      "locked": "The device is locked after too many failed logins. Wait and try again.",
+      "not_tpap": "That device does not use the TPAP login. Add it with the built-in TP-Link integration instead.",
+      "unsupported": "This device can't be added: {reason}."
+    },
+    "abort": {
+      "already_configured": "This device is already set up; its IP address was updated.",
+      "already_in_progress": "This device is already being set up.",
+      "no_devices_found": "No new TPAP devices were found on the network. Try entering the IP address.",
+      "not_tpap": "That device does not use the TPAP login. Add it with the built-in TP-Link integration instead.",
+      "unsupported": "This device uses TPAP options this integration does not support yet (TLS or attestation).",
+      "reauth_successful": "Credentials updated."
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "The device rejected the stored TP-Link credentials. Re-enter them to continue."
+    },
+    "command_failed": {
+      "message": "The device did not accept the command: {error}"
+    }
+  }
+}
