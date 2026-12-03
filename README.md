@@ -48,7 +48,19 @@ firmware either way.
 
 ## Installation
 
-### HACS (recommended)
+### Marketplace (Home Assistant 2026.11 and newer)
+
+Home Assistant 2026.11 replaced HACS with the built-in Marketplace.
+
+1. Go to *Settings → Marketplace* → **Add from link**.
+2. Enter `https://github.com/milagrofrost/ha-kasa-tpap`. Custom repositories need a
+   one-time, read-only GitHub connection.
+3. Install **Kasa TPAP (local)** and restart Home Assistant.
+
+If you had already installed this with HACS, the 2026.11 upgrade moves it to the
+Marketplace automatically.
+
+### HACS (Home Assistant 2026.10 and older)
 
 1. In HACS, open the menu (⋮) → **Custom repositories**.
 2. Add `https://github.com/milagrofrost/ha-kasa-tpap` with type **Integration**.
@@ -112,7 +124,7 @@ is reused until the device drops it, then the integration logs in again.
 ## Removal
 
 1. *Settings → Devices & services → Kasa TPAP (local)* → ⋮ on each entry → **Delete**.
-2. Remove the integration in HACS (or delete `custom_components/kasa_tpap`) and restart.
+2. Uninstall it in the Marketplace or HACS (or delete `custom_components/kasa_tpap`) and restart.
 
 ## Credits and license
 
