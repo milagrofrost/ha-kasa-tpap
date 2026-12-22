@@ -1,5 +1,28 @@
 # Kasa TPAP (local) for Home Assistant
 
+> [!IMPORTANT]
+> ## Archived: TP-Link has fixed this in firmware
+>
+> **Update your switch and use Home Assistant's built-in TP-Link integration.** You no
+> longer need this one, and it is no longer maintained.
+>
+> Firmware **1.4.1 Build 261204** puts the HS200 back on the KLAP login. Tested on an
+> HS200(US) hw 5.26 with Home Assistant 2026.12.2 (December 22, 2026).
+>
+> 1. In the Kasa or Tapo app, open the switch and install the firmware update. If it
+>    still doesn't connect, turn on **Third-party Compatibility** in the app.
+> 2. In Home Assistant, delete the switch's **Kasa TPAP (local)** entry. Do this first
+>    so the new entity can keep the same entity ID.
+> 3. Add the switch to **TP-Link Smart Home** by its IP address.
+> 4. Set the device's area again, then uninstall this integration.
+>
+> This integration does not speak KLAP, so expect it to stop working on a switch once
+> the switch is updated. Updates have been rolling out in stages; if yours isn't
+> offered yet, see
+> [home-assistant/core#194200](https://github.com/home-assistant/core/issues/194200).
+>
+> The rest of this page is kept for reference.
+
 Local control of TP-Link Kasa devices whose firmware switched to the **TPAP** login.
 
 Newer firmware on some Kasa devices (for example the HS200 wall switch on firmware
@@ -13,12 +36,6 @@ Device ... responded with unexpected klap response b'<html><body><center>200 OK<
 
 or `UnsupportedEncryptionError ... TPAP`. This integration talks TPAP directly, on your
 local network, with no cloud round-trip.
-
-> **Interim solution.** TPAP support is being added to python-kasa in
-> [python-kasa#1592](https://github.com/python-kasa/python-kasa/pull/1592) (tracking
-> issue [#1590](https://github.com/python-kasa/python-kasa/issues/1590)). Once that is
-> released and Home Assistant's TP-Link integration picks it up, prefer the built-in
-> integration and remove this one.
 
 Not affiliated with or endorsed by TP-Link. Kasa and TP-Link are trademarks of their
 respective owners.
